@@ -1,8 +1,13 @@
 # CatGAN — Photorealistic `128×128` Cat Synthesis (`StyleGAN2 v4` & `FastGAN v3`)
 
-Deep generative adversarial modeling project synthesizing vivid, symmetrical, breed-diverse `128×128` cat portraits from 128-D Gaussian noise on CUDA (`bfloat16` Tensor Cores).
+[![Live Demo on Hugging Face Spaces](https://img.shields.io/badge/🤗%20Live%20Demo-CatGAN%20v4%20on%20HF%20Spaces-yellow?style=for-the-badge)](https://huggingface.co/spaces/jaxa4ever/catgan-v4)
 
-**Live Browser Demo (Hugging Face Static Space — StyleGAN2 ONNX):** https://huggingface.co/spaces/jaxa4ever/catgan-v4
+> **Try CatGAN v4 Live in Your Browser (No Setup Required):**
+> - **Hugging Face Space:** https://huggingface.co/spaces/jaxa4ever/catgan-v4
+> - **Direct Fullscreen App:** https://jaxa4ever-catgan-v4.static.hf.space/
+> - **Deployed ONNX Model:** [`catgan_v4.onnx`](https://huggingface.co/spaces/jaxa4ever/catgan-v4/blob/main/catgan_v4.onnx) (runs 100% client-side via ONNX Runtime Web — WebGPU / WebAssembly)
+
+Deep generative adversarial modeling project synthesizing vivid, symmetrical, breed-diverse `128×128` cat portraits from 128-D Gaussian noise on CUDA (`bfloat16` Tensor Cores).
 
 ---
 
