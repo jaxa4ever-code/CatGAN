@@ -1,0 +1,40 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "1-Click Demo: CatGAN v4 (StyleGAN2 - 49 Cats)",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/saved_models/v4_stylegan2_128x128/demo_v4.py",
+            "args": ["--open-image"],
+            "console": "integratedTerminal",
+            "cwd": "${workspaceFolder}"
+        },
+        {
+            "name": "1-Click Demo: CatGAN v3 (FastGAN-ResNet - 49 Cats)",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/saved_models/v3_fastgan_128x128/demo_v3.py",
+            "args": ["--open-image"],
+            "console": "integratedTerminal",
+            "cwd": "${workspaceFolder}"
+        },
+        {
+            "name": "1-Click Demo: Compare v3 vs v4 Side-by-Side",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/saved_models/compare_v3_vs_v4.py",
+            "console": "integratedTerminal",
+            "cwd": "${workspaceFolder}"
+        },
+        {
+            "name": "Generate 49 Cats: Active Model v4 (src/catgan_v4.py)",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/src/catgan_v4.py",
+            "args": ["--generate-only"],
+            "console": "integratedTerminal",
+            "cwd": "${workspaceFolder}"
+        }
+    ]
+}

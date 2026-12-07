@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>CatGAN v4 — StyleGAN2 128×128 Cat Synthesis</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.21.0/dist/ort.min.js"></script>
+  </head>
+  <body>
+    <main class="page">
+      <header class="hero">
+        <h1>🐱 CatGAN v4 — Photorealistic Cat Synthesis</h1>
+        <p>
+          StyleGAN2 (128×128, Epoch 250 EMA • 8.3M Generator params • Runs 100% locally in your browser via ONNX)
+        </p>
+      </header>
+
+      <div class="workspace">
+        <section class="card controls" aria-label="Generation controls">
+          <div class="field">
+            <label for="layout-select">Output Layout</label>
+            <select id="layout-select">
+              <option value="1">Single Cat (1×1)</option>
+              <option value="4">Grid 2×2 (4 cats)</option>
+              <option value="9" selected>Grid 3×3 (9 cats)</option>
+              <option value="16">Grid 4×4 (16 cats)</option>
+              <option value="25">Grid 5×5 (25 cats)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="seed-input">Seed</label>
+            <div class="seed-row">
+              <input id="seed-input" type="number" value="42" min="0" max="2147483647" step="1" />
+              <label class="checkbox-label" for="randomize-seed">
+                <input id="randomize-seed" type="checkbox" checked />
+                <span>Randomize</span>
+              </label>
+            </div>
+            <p class="hint">Uncheck Randomize to reproduce or tweak the exact same cat(s).</p>
+          </div>
+
+          <div class="field">
+            <div class="field-header">
+              <label for="psi-pose">Pose &amp; Structure Truncation (psi_pose)</label>
+              <span class="value-pill" id="psi-pose-val">0.75</span>
+            </div>
+            <input id="psi-pose" type="range" min="0.30" max="1.20" step="0.05" value="0.75" />
+            <p class="hint">Lower = cleaner symmetry; higher = wilder poses.</p>
+          </div>
+
+          <div class="field">
+            <div class="field-header">
+              <label for="psi-color">Coat &amp; Color Truncation (psi_color)</label>
+              <span class="value-pill" id="psi-color-val">1.10</span>
+            </div>
+            <input id="psi-color" type="range" min="0.50" max="1.50" step="0.05" value="1.10" />
+            <p class="hint">Higher = richer coat variety &amp; vivid colors.</p>
+          </div>
+
+          <div class="presets" role="group" aria-label="Style presets">
+            <button type="button" class="btn-secondary" data-preset="balanced">Vivid &amp; Balanced</button>
+            <button type="button" class="btn-secondary" data-preset="clean">Ultra-Clean</button>
+            <button type="button" class="btn-secondary" data-preset="diverse">Wild &amp; Diverse</button>
+          </div>
+
+          <details class="advanced">
+            <summary>Advanced Style Controls</summary>
+            <div class="advanced-body">
+              <div class="field">
+                <div class="field-header">
+                  <label for="cutoff-slider">Style Cutoff Layer</label>
+                  <span class="value-pill" id="cutoff-val">6</span>
+                </div>
+                <input id="cutoff-slider" type="range" min="1" max="10" step="1" value="6" />
+                <p class="hint">Layers &lt; cutoff use psi_pose; layers &ge; cutoff use psi_color.</p>
+              </div>
+            </div>
+          </details>
+
+          <button type="button" id="generate-btn" class="btn-primary" disabled>
+            Loading Model…
+          </button>
+        </section>
+
+        <section class="card stage" aria-label="Generated output">
+          <div class="canvas-wrap">
+            <div class="loader" id="loader">
+              <strong id="loader-text">Downloading CatGAN v4 ONNX model (33 MB)…</strong>
+              <progress id="loader-progress" value="0" max="100"></progress>
+            </div>
+            <canvas id="output-canvas" width="400" height="400" hidden></canvas>
+          </div>
+
+          <div class="stage-footer">
+            <p class="status-text" id="status-text">Initializing ONNX Runtime Web…</p>
+            <button type="button" id="download-btn" class="btn-download" disabled>Download PNG</button>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
